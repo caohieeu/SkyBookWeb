@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
+using Newtonsoft.Json;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace SkyBookWeb.Core.Entities
@@ -8,6 +9,7 @@ namespace SkyBookWeb.Core.Entities
         public int OrderHeaderId { get; set; }
         [ForeignKey("OrderHeaderId")]
         [ValidateNever]
+        [JsonIgnore]
         public OrderHeader OrderHeader { get; set; }
         
         public int ProductId { get; set; }
@@ -16,6 +18,6 @@ namespace SkyBookWeb.Core.Entities
         public Product Product { get; set; }
 
         public int Count { get; set; }
-        public decimal Price { get; set; }
+        public double Price { get; set; }
     }
 }

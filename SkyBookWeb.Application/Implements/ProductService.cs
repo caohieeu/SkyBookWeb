@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
 using SkyBookWeb.Application.Common;
 using SkyBookWeb.Application.Dtos;
 using SkyBookWeb.Core.Entities;

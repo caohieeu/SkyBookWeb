@@ -9,6 +9,8 @@ namespace SkyBookWeb.Core.Specifications
         public List<Expression<Func<T, object>>> Includes { get; }
         = new List<Expression<Func<T, object>>>();
 
+        public List<string> IncludeStrings { get; } = new List<string>();
+
         public Expression<Func<T, object>> OrderBy { get; private set; }
 
         public Expression<Func<T, object>> OrderByDescending { get; private set; }
@@ -26,6 +28,10 @@ namespace SkyBookWeb.Core.Specifications
         public void AddInclude(Expression<Func<T, object>> includeExpression)
         {
             Includes.Add(includeExpression);
+        }
+        public void AddInclude(string includeString)
+        {
+            IncludeStrings.Add(includeString);
         }
         public void AddOrderBy(Expression<Func<T, object>> orderByExpression)
         {

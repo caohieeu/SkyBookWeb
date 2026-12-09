@@ -274,8 +274,8 @@ namespace SkyBookWeb.Infrastructure.Migrations
                     b.Property<int>("OrderHeaderId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
@@ -486,7 +486,7 @@ namespace SkyBookWeb.Infrastructure.Migrations
             modelBuilder.Entity("SkyBookWeb.Core.Entities.OrderDetail", b =>
                 {
                     b.HasOne("SkyBookWeb.Core.Entities.OrderHeader", "OrderHeader")
-                        .WithMany()
+                        .WithMany("OrderDetails")
                         .HasForeignKey("OrderHeaderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -541,6 +541,11 @@ namespace SkyBookWeb.Infrastructure.Migrations
                     b.Navigation("ApplicationUser");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("SkyBookWeb.Core.Entities.OrderHeader", b =>
+                {
+                    b.Navigation("OrderDetails");
                 });
 #pragma warning restore 612, 618
         }

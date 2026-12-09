@@ -1,9 +1,7 @@
 using Microsoft.AspNetCore.Identity;
-using Microsoft.CodeAnalysis.Scripting;
 using Microsoft.EntityFrameworkCore;
 using SkyBookWeb.Application.Implements;
 using SkyBookWeb.Application.Interfaces;
-using SkyBookWeb.Core.Entities;
 using SkyBookWeb.Extensions;
 using SkyBookWeb.Infrastructure.Data;
 using SkyBookWeb.Infrastructure.SeedData;

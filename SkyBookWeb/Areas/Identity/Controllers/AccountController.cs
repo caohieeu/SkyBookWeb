@@ -1,9 +1,5 @@
-﻿using System.Reflection.PortableExecutable;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using SkyBookWeb.Core.Entities;
 using SkyBookWeb.Helpers;
 using SkyBookWeb.Models.ViewModels;

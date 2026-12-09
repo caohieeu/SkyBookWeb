@@ -81,26 +81,17 @@ namespace SkyBookWeb.Application.Implements
 
         public async Task UpdateCartAsync(ShoppingCart shoppingCart)
         {
-            if(shoppingCart.Count <= 0)
+            if (shoppingCart.Count <= 0)
             {
                 _shoppingCartRepository.Delete(shoppingCart);
             }
             else
             {
+                shoppingCart.Count = Math.Min(1000, shoppingCart.Count);
                 _shoppingCartRepository.Update(shoppingCart);
             }
 
             await _shoppingCartRepository.SaveChangeAsync();
-        }
-
-        public async Task RemoveCartItemAsync(int cartId)
-        {
-            var cart = await _shoppingCartRepository.GetIdAsync(cartId);
-            if(cart != null)
-            {
-                _shoppingCartRepository.Delete(cart);
-                await _shoppingCartRepository.SaveChangeAsync();
-            }
         }
     }
 }

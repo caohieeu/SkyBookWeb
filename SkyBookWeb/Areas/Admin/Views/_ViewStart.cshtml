@@ -1,3 +1,8 @@
-﻿@{
+﻿@if(User.IsInRole("Admin"))
+{
     Layout = "_Layout";
+}
+else
+{
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }

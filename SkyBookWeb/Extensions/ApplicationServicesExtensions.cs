@@ -21,6 +21,7 @@ namespace SkyBookWeb.Extensions
             services.AddScoped<IShoppingCartService, ShoppingCartService>();
             services.AddScoped<IUserIdentityService, UserIdentityService>();
             services.AddScoped<IApplicationUserService, ApplicationUserService>();
+            services.AddScoped<IOrderService, OrderService>();
 
             services.AddTransient<MappingProfiles.ProductMapping>();
 
@@ -41,7 +42,8 @@ namespace SkyBookWeb.Extensions
                 options.Password.RequireNonAlphanumeric = true;
                 options.Password.RequiredLength = 6;
             })
-            .AddEntityFrameworkStores<ApplicationDBContext>();
+            .AddEntityFrameworkStores<ApplicationDBContext>()
+            .AddDefaultTokenProviders();
 
             services.ConfigureApplicationCookie(options =>
             {

@@ -4,11 +4,11 @@ using SkyBookWeb.Core.Entities;
 
 namespace SkyBookWeb.Helpers
 {
-    public static class LoadHeaderEntityHelpers<T> where T : BaseEntity
+    public static class LoadHeaderEntityHelpers
     {
-        public static List<string>GetHeaders()
+        public static List<string>GetHeaders(Type type)
         {
-            return typeof(T)
+            return type
                 .GetProperties()
                 .Where(x =>
                 {

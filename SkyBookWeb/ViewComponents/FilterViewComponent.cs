@@ -8,18 +8,24 @@ namespace SkyBookWeb.ViewComponents
     public class FilterViewComponent : ViewComponent
     {
         public FilterViewComponent() { }
-        public IViewComponentResult Invoke()
+        public IViewComponentResult Invoke(Type type, List<OrderBySelection>? includePaths = null)
         {
             var result = new FilterDto
             {
-                OrderBySelections = LoadHeaderEntityHelpers<Product>
-                .GetHeaders()
+                OrderBySelections = LoadHeaderEntityHelpers
+                .GetHeaders(type)
                 .Select(x => new OrderBySelection
                 {
                     Title = x,
                     Value = x.ToLower()
                 }).ToList()
             };
+            
+            if(includePaths != null)
+            {
+                result.OrderBySelections.AddRange(includePaths);
+            }
+
             return View(result);
         }
     }

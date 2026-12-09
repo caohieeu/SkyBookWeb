@@ -52,6 +52,7 @@ namespace SkyBookWeb.Areas.Customer.Controllers
             shoppingCart.ApplicationUserId = userId;
 
             await _shoppingCartService.AddToCartAsync(shoppingCart);
+            TempData["success"] = "Item added to cart";
 
             return RedirectToAction("Detail", new { productId = shoppingCart.ProductId });
         }

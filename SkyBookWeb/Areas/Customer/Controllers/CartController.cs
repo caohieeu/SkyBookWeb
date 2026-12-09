@@ -1,11 +1,7 @@
-using System.Security.Claims;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SkyBookWeb.Application;
 using SkyBookWeb.Application.Interfaces;
 using SkyBookWeb.Core.Entities;
-using SkyBookWeb.Core.Specifications;
 using SkyBookWeb.Models.ViewModels;
 
 namespace SkyBookWeb.Areas.Customer.Controllers
@@ -18,15 +14,18 @@ namespace SkyBookWeb.Areas.Customer.Controllers
         private readonly IShoppingCartService _shoppingCartService;
         private readonly IUserIdentityService _userIdentityService;
         private readonly IApplicationUserService _applicationUserService;
+        private readonly IOrderService _orderService;
         public CartController(ILogger<HomeController> logger,
             IShoppingCartService shoppingCartService,
             IUserIdentityService userIdentityService,
-            IApplicationUserService applicationUserService)
+            IApplicationUserService applicationUserService,
+            IOrderService orderService)
         {
             _logger = logger;
             _shoppingCartService = shoppingCartService;
             _userIdentityService = userIdentityService;
             _applicationUserService = applicationUserService;
+            _orderService = orderService;
         }
 
         public async Task<IActionResult> Index()
@@ -58,6 +57,35 @@ namespace SkyBookWeb.Areas.Customer.Controllers
 
             return View(shoppingCartVM);
         }
+        [HttpPost]
+        public async Task<IActionResult> Index(ShoppingCartVM shoppingCartVM)
+        {
+            var userId = _userIdentityService.GetUserId();
+            var cartItems = await _shoppingCartService.GetUserCartItemsAsync(userId);
+
+            shoppingCartVM.OrderHeader.ApplicationUserId = userId;
+            shoppingCartVM.ShoppingCartList = cartItems;
+            shoppingCartVM.OrderHeader.OrderDate = DateTime.UtcNow;
+            shoppingCartVM.OrderHeader.OrderTotal = shoppingCartVM.GetTotalPrice();
+            shoppingCartVM.OrderHeader.OrderStatus = Utilty.Constant.StatusApproved;
+            shoppingCartVM.OrderHeader.OrderDetails = shoppingCartVM.ShoppingCartList.Select(x => new OrderDetail
+            {
+                ProductId = x.ProductId,
+                Price = x.Price,
+                Count = x.Count
+            }).ToList();
+
+            //create order
+            await _orderService.CreateOrderAsync(shoppingCartVM.OrderHeader);
+
+            return RedirectToAction(nameof(OrderConfirmation), new { orderId = shoppingCartVM.OrderHeader.Id });
+        }
+
+        public IActionResult OrderConfirmation(int orderId)
+        {
+            return View(orderId);
+        }
+
         public async Task<IActionResult> Plus(int cartId)   
         {
             var cart = await _shoppingCartService.GetCartByIdAsync(cartId);
@@ -84,10 +112,26 @@ namespace SkyBookWeb.Areas.Customer.Controllers
         }
         public async Task<IActionResult> Remove(int cartId)
         {
-            if(cartId != 0)
+            var cart = await _shoppingCartService.GetCartByIdAsync(cartId);
+
+            if (cartId != 0)
             {
-                await _shoppingCartService.RemoveCartItemAsync(cartId);
+                cart.Count = 0;
+                await _shoppingCartService.UpdateCartAsync(cart);
             }
+
+            return RedirectToAction(nameof(Index));
+        }
+        [HttpPost]
+        public async Task<IActionResult> Update(int cartId, int count)
+        {
+            var cart = await _shoppingCartService.GetCartByIdAsync(cartId);
+            if(cart == null)
+            {
+                return NotFound();
+            }
+
+            await _shoppingCartService.UpdateCartAsync(cart);
 
             return RedirectToAction(nameof(Index));
         }

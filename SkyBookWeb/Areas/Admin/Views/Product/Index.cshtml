@@ -28,7 +28,9 @@
         </div>
         <div class="table-responsive">
 
-            @await Component.InvokeAsync("Filter")
+            @await Component.InvokeAsync("Filter", new {
+                type= typeof(Product)
+            })
 
             <table id="tblData" class="table-styled">
                 <thead>
